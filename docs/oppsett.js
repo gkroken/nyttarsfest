@@ -1,0 +1,1 @@
+const OPPSETT={url:"",nokkel:""};

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Nyttårsfest</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10231f">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#10231f;--ink:#eef5f1;--soft:#b2c8bf;--line:#2f4a43;--mint:#d6ebe1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:auto;padding:36px max(20px,4vw) 48px;display:grid;gap:40px 72px}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:34px;line-height:1.1;font-weight:600;margin-bottom:10px;text-wrap:balance}
+h2{font-size:18px;font-weight:600}
+p{color:var(--soft)}
+@media(min-width:820px){main{grid-template:"om bord" auto "folk bord" 1fr/minmax(0,4fr) minmax(0,5fr);padding-top:72px}#om{grid-area:om}#folk{grid-area:folk}#bord{grid-area:bord}h1{font-size:44px}}
+li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li strong{display:block;font-size:17px;font-weight:500;line-height:1.3}
+li span{display:block;font-size:15px;color:var(--soft)}
+#gjester li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:9px 0}#gjester strong{flex:1 1 60%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.stor{width:100%;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:600;padding:8px 16px}
+.lenke{min-height:44px;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.midt{display:block;margin:6px auto 0}
+li .lenke{font-size:15px;min-height:40px;margin-right:18px}
+#scene{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;min-height:400px;margin-bottom:22px}
+#scene.uten{grid-template-columns:minmax(0,1fr);min-height:0}
+#bobler{position:relative;overflow:hidden}
+#scene.uten #bobler{display:none}
+.boble{position:absolute;top:0;left:var(--x);width:98px;height:98px;padding:8px;border-radius:50%;background:var(--mint);color:var(--bg);font-size:14px;line-height:1.2;font-weight:600;transform:translateY(var(--y));animation:stig var(--t) linear var(--d) infinite}
+.boble b{font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.boble::before,.boble::after{content:"";position:absolute;border-radius:50%;background:var(--mint)}
+.boble::before{width:13px;height:13px;left:9px;bottom:-5px}.boble::after{width:7px;height:7px;left:2px;bottom:-15px}
+@keyframes stig{from{transform:translateY(var(--h))}to{transform:translateY(-116px)}}
+#bobler:hover .boble,#bobler:focus-within .boble{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.boble{animation:none}}
+#bobler .boble:focus-visible{outline-offset:-5px;outline-color:var(--bg)}
+form{display:grid;gap:14px;margin-top:16px;padding:18px;border:1px solid #6d8c82;border-radius:12px}
+label{display:grid;gap:5px;font-size:15px;font-weight:500}
+input{font:inherit;min-height:48px;width:100%;padding:10px 14px;border-radius:10px;border:1px solid #6d8c82;background:#0a1815;color:var(--ink)}
+input::placeholder{color:#92aaa1}
+input[type=number]{width:96px}
+.feil{color:#ffc2b3}.feil:empty,#status:empty{display:none}
+#status{position:sticky;top:0;z-index:2;background:var(--mint);color:var(--bg);font-weight:600;text-align:center;padding:10px 16px}
+details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;padding-top:10px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<p id="status" role="status"></p>
+<main>
+<header id="om"><h1 id="navn">Nyttårsfest</h1><div id="linjer"></div></header>
+<section id="folk">
+<h2 id="antall">Hvem kommer</h2>
+<ul id="gjester"></ul>
+<p id="ingen" hidden>Ingen har meldt seg på ennå.</p>
+<button type="button" class="stor" data-apne="kommer" style="margin-top:18px">Meld deg på</button>
+<form id="kommer" hidden>
+<label>Navn<input id="kommer-navn" maxlength="60" required autocomplete="name" placeholder="For eksempel Kari og Ola"></label>
+<label>Hvor mange kommer?<input id="kommer-antall" type="number" inputmode="numeric" min="1" max="10" value="1" required></label>
+<label>Allergier (bare verten ser dette)<input id="kommer-allergi" maxlength="200" placeholder="Kan stå tomt"></label>
+<p class="feil" role="alert"></p>
+<button class="stor">Meld på</button><button type="button" class="lenke" data-lukk>Avbryt</button>
+</form>
+</section>
+<section id="bord">
+<h2>Dette kommer på bordet</h2>
+<div id="scene"><ul id="liste"></ul><div id="bobler"></div></div>
+<button type="button" class="stor" data-apne="tar">Skriv hva du tar med</button>
+<form id="tar" hidden>
+<p id="svar" hidden></p>
+<label>Hva tar du med?<input id="tar-tekst" maxlength="120" required placeholder="For eksempel vegetarpai med nøtter"></label>
+<label>Navn<input id="tar-navn" maxlength="60" required autocomplete="name"></label>
+<p id="praktisk"></p>
+<p class="feil" role="alert"></p>
+<button class="stor">Legg til på lista</button><button type="button" class="lenke" data-lukk>Avbryt</button>
+</form>
+<button type="button" class="lenke midt" data-apne="onske">Legg inn et ønske</button>
+<form id="onske" hidden>
+<label>Hva savner du på bordet?<input id="onske-tekst" maxlength="50" required placeholder="For eksempel ostekake"></label>
+<label>Navn<input id="onske-navn" maxlength="60" required autocomplete="name"></label>
+<p class="feil" role="alert"></p>
+<button class="stor">Legg inn ønsket</button><button type="button" class="lenke" data-lukk>Avbryt</button>
+</form>
+<details id="alle" hidden><summary></summary><ul id="onskeliste"></ul></details>
+</section>
+</main>
+<script src="oppsett.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let timer;const say=(t,bli)=>{$('status').textContent=t;clearTimeout(timer);if(t&&!bli)timer=setTimeout(()=>$('status').textContent='',6000)};
+// Vertens lenke slutter på #vert-<nøkkel>. Den viser allergier og kan fjerne alt.
+const vert=(location.hash.match(/^#vert-(.+)$/)||[])[1]||null;
+let mine=store.get('mine',{}),alt=[],info=null,erVert=false,seq=0,feilet=false,svarer=null;
+
+/*RPC*/
+async function rpc(name,args){
+  const r=await fetch(`${OPPSETT.url}/rest/v1/rpc/${name}`,{method:'POST',signal:AbortSignal.timeout(12000),headers:{'content-type':'application/json',apikey:OPPSETT.nokkel},body:JSON.stringify(args)}).catch(()=>{throw Error('Fikk ikke kontakt. Sjekk nettet og prøv igjen.')});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d)throw Error('Noe gikk galt. Prøv igjen.');
+  if(d.feil)throw Error(d.feil);
+  return d}
+/*SLUTT*/
+
+const knapp=id=>document.querySelector(`[data-apne=${id}]`);
+function vis(id,on){
+  $(id).hidden=!on;knapp(id).hidden=on;$(id).querySelector('.feil').textContent='';
+  if(id==='tar'&&!on)svar(null);
+  if(on){const n=$(id+'-navn');n.value||=store.get('navn','');const f=[...$(id).querySelectorAll('input')].find(i=>!i.value)||n;f.focus({preventScroll:true});$(id).scrollIntoView({block:'center'})}}
+for(const b of document.querySelectorAll('[data-apne]'))b.onclick=()=>vis(b.dataset.apne,true);
+for(const b of document.querySelectorAll('[data-lukk]'))b.onclick=()=>{const id=b.closest('form').id;vis(id,false);knapp(id).focus()};
+
+// Når en gjest tar et ønske, kobles bidraget til ønsket.
+function svar(o){
+  if(!o&&svarer)$('tar-tekst').value='';
+  svarer=o;$('svar').hidden=!o;$('svar').textContent=o?`Ønsket av ${o.navn}`:'';
+  if(o){$('tar-tekst').value=o.tekst;vis('tar',true)}}
+
+for(const type of['kommer','tar','onske']){
+  const form=$(type),ok=form.querySelector('.stor');
+  form.onsubmit=async e=>{e.preventDefault();ok.disabled=true;form.querySelector('.feil').textContent='';
+    const navn=$(type+'-navn').value.trim(),tekst=$(type+'-tekst')?.value.trim()||'',antall=type==='kommer'?+$('kommer-antall').value:1,onske=type==='tar'&&svarer?svarer.id:null;
+    try{const r=await rpc('legg_til',{p_type:type,p_navn:navn,p_tekst:tekst,p_allergi:type==='kommer'?$('kommer-allergi').value:'',p_onske:onske,p_antall:antall});
+      mine[r.id]=r.nokkel;store.set('mine',mine);store.set('navn',navn);alt=[...alt,{id:r.id,type,navn,tekst,antall,onske}];
+      form.reset();vis(type,false);draw();
+      say(type==='kommer'?'Du er påmeldt. Vi gleder oss!':type==='tar'?`«${tekst}» står på lista. Takk!`:`Ønsket om «${tekst}» er lagt inn.`)}
+    catch(x){form.querySelector('.feil').textContent=x.message}
+    ok.disabled=false;load()}}
+
+function rad(x){
+  const li=el('li'),o=x.onske&&alt.find(y=>y.id===x.onske),hva=x.tekst||x.navn;
+  li.append(el('strong','',hva));
+  if(x.type==='kommer'){if(x.antall>1)li.append(el('span','',`${x.antall} personer`))}else li.append(el('span','',x.navn+(o&&o.navn!==x.navn?`, ønsket av ${o.navn}`:'')));
+  if(x.allergi)li.append(el('span','','Allergi: '+x.allergi));
+  if(x.type==='onske'){const k=el('button','lenke','Jeg tar det');k.type='button';k.setAttribute('aria-label',`Jeg tar med ${x.tekst}`);k.onclick=()=>svar(x);li.append(k)}
+  if(x.id&&(mine[x.id]||erVert)){const k=el('button','lenke','Fjern');k.type='button';k.setAttribute('aria-label',`Fjern ${hva}`);k.onclick=async()=>{k.disabled=true;
+    try{await rpc('fjern',{p_id:x.id,p_nokkel:mine[x.id]||vert});delete mine[x.id];store.set('mine',mine);if(svarer?.id===x.id)vis('tar',false);
+      alt=alt.filter(y=>y.id!==x.id);draw();say(`«${hva}» er fjernet.`)}catch(e){say(e.message);k.disabled=false}load()};li.append(k)}
+  return li}
+
+// Åpne ønsker stiger som bobler langs lista. Er det flere enn det er plass til, byttes de ut etter hvert.
+let sist='',bobleKey='';
+const apne=()=>alt.filter(x=>x.type==='onske'&&!alt.some(y=>y.onske===x.id));
+function bobler(){
+  const v=apne();$('scene').classList.toggle('uten',!v.length);
+  const h=$('bobler').clientHeight,n=Math.min(v.length,Math.max(1,Math.floor((h+116)/124))),key=h+JSON.stringify(v);
+  if(!h||key===bobleKey)return;bobleKey=key;
+  const T=(h+116)/22;let neste=n;
+  $('bobler').replaceChildren(...v.slice(0,n).map((x,i)=>{
+    const k=el('button','boble'),t=el('b','',x.tekst),merk=()=>k.setAttribute('aria-label',`Ønske: ${x.tekst}. Jeg tar det`);k.type='button';merk();
+    k.style.cssText=`--h:${h}px;--t:${T}s;--d:${-T*((i+.6)/n%1)}s;--y:${i*122+8}px;--x:${[8,0,10,3][i%4]}px`;
+    k.append(t);k.onclick=()=>svar(x);
+    k.onanimationiteration=()=>{if(v.length>n){x=v[neste++%v.length];t.textContent=x.tekst;merk()}};
+    return k}))}
+new ResizeObserver(()=>bobler()).observe($('bobler'));
+
+function draw(){
+  const key=JSON.stringify([alt,Object.keys(mine),erVert]);if(key!==sist){sist=key;
+    const g=alt.filter(x=>x.type==='kommer'),v=apne(),sum=g.reduce((s,x)=>s+x.antall,0);
+    $('antall').textContent='Hvem kommer'+(sum?` (${sum})`:'');$('ingen').hidden=!!sum;
+    $('gjester').replaceChildren(...g.map(rad));
+    $('liste').replaceChildren(...info.vertskapet.map(t=>rad({tekst:t,navn:'Vertskapet'})),...alt.filter(x=>x.type==='tar').map(rad));
+    $('alle').hidden=!v.length;$('alle').firstChild.textContent=`Alle ønsker (${v.length})`;$('onskeliste').replaceChildren(...v.map(rad))}
+  bobler()}
+
+async function load(){const s=++seq;try{const r=await rpc('hent_fest',{p_vert:vert});if(s!==seq)return;alt=r.innlegg;erVert=r.vert;
+    if(!info){info=r.info;document.title=$('navn').textContent=info.navn;$('praktisk').textContent=info.praktisk;$('linjer').append(...info.linjer.map(t=>el('p','',t)))}
+    draw();if(feilet){feilet=false;say('')}}
+  catch(e){if(s===seq){feilet=true;say((info?'Lista kan være utdatert. ':'Lista lar seg ikke hente. ')+e.message,true)}}}
+load();
+setInterval(()=>document.hidden||load(),15000);
+document.addEventListener('visibilitychange',()=>document.hidden||load());
+}
+</script>
+</body>
+</html>
