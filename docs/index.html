@@ -82,7 +82,7 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 <form id="kommer" hidden>
 <label>Navn<input id="kommer-navn" maxlength="60" required autocomplete="name" placeholder="For eksempel Kari og Ola"></label>
 <label>Hvor mange kommer?<input id="kommer-antall" type="number" inputmode="numeric" min="1" max="10" value="1" required></label>
-<label>Allergier (bare vertskapet ser hvem det gjelder)<input id="kommer-allergi" maxlength="200" placeholder="Kan stå tomt"></label>
+<label>Allergier (vises på listen)<input id="kommer-allergi" maxlength="200" placeholder="Kan stå tomt"></label>
 <p class="feil" role="alert"></p>
 <button class="stor">Meld på</button><button type="button" class="lenke" data-lukk>Avbryt</button>
 </form>
@@ -103,11 +103,6 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 <section id="bord">
 <h2>Dette blir servert</h2>
 <p id="allergier" hidden></p>
-<form id="vertform" hidden>
-<label>Allergier gjestene bør vite om (vises for alle, så ikke skriv navn)<input id="vert-allergier" maxlength="200" placeholder="For eksempel nøtter og skalldyr"></label>
-<p class="feil" role="alert"></p>
-<button class="stor">Lagre</button>
-</form>
 <div id="scene"><ul id="liste"></ul><div id="bobler"></div></div>
 <button type="button" class="stor" data-apne="tar">Jeg vil ta med noe</button>
 <form id="tar" hidden>
@@ -136,7 +131,7 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let timer;const say=(t,bli)=>{$('status').textContent=t;clearTimeout(timer);if(t&&!bli)timer=setTimeout(()=>$('status').textContent='',6000)};
-// Vertens lenke slutter på #vert-<nøkkel>. Den viser allergier og kan fjerne alt.
+// Vertens lenke slutter på #vert-<nøkkel>. Den kan endre og fjerne alt.
 const vert=(location.hash.match(/^#vert-(.+)$/)||[])[1]||null;
 let mine=store.get('mine',{}),alt=[],info=null,lastet=false,redigerer=null,erVert=false,seq=0,feilet=false,svarer=null;
 
@@ -165,8 +160,8 @@ function pameldt(){
   $('hvem').textContent=e.map(x=>x.antall>1?`${x.navn} (${x.antall} personer)`:x.navn).join(', ')}
 function rediger(x){
   redigerer=x;$('kommer').querySelector('.stor').textContent=x?'Lagre endringen':'Meld på';
-  $('kommer-allergi').placeholder=x?'Fyll ut bare hvis noe er endret':'Kan stå tomt';$('kommer').reset();
-  if(x){$('kommer-navn').value=x.navn;$('kommer-antall').value=x.antall;vis('kommer',true)}}
+  $('kommer').reset();
+  if(x){$('kommer-navn').value=x.navn;$('kommer-antall').value=x.antall;$('kommer-allergi').value=x.allergi||'';vis('kommer',true)}}
 $('endre').onclick=()=>rediger(egne()[0]);
 $('flere').onclick=()=>{vis('kommer',true);$('kommer-navn').value='';$('kommer-navn').focus()};
 
@@ -179,14 +174,14 @@ function svar(o){
 for(const type of['kommer','tar','onske']){
   const form=$(type),ok=form.querySelector('.stor');let advart='';
   form.onsubmit=async e=>{e.preventDefault();ok.disabled=true;form.querySelector('.feil').textContent='';
-    const navn=$(type+'-navn').value.trim(),tekst=$(type+'-tekst')?.value.trim()||'',antall=type==='kommer'?+$('kommer-antall').value:1,onske=type==='tar'&&svarer?svarer.id:null,endres=type==='kommer'&&redigerer;
+    const navn=$(type+'-navn').value.trim(),tekst=$(type+'-tekst')?.value.trim()||'',antall=type==='kommer'?+$('kommer-antall').value:1,allergi=type==='kommer'?$('kommer-allergi').value.trim():'',onske=type==='tar'&&svarer?svarer.id:null,endres=type==='kommer'&&redigerer;
     if(type==='kommer'&&!endres&&navn.toLowerCase()!==advart&&alt.some(x=>x.type==='kommer'&&x.navn.toLowerCase()===navn.toLowerCase())){
       advart=navn.toLowerCase();form.querySelector('.feil').textContent=`${navn} står allerede på listen. Er det en annen, kan du trykke «Meld på» en gang til.`;ok.disabled=false;return}
     try{
-      if(endres){await rpc('endre',{p_id:endres.id,p_nokkel:mine[endres.id]||vert,p_navn:navn,p_antall:antall,p_allergi:$('kommer-allergi').value});
-        alt=alt.map(x=>x.id===endres.id?{...x,navn,antall}:x);vis(type,false);draw();$('pameldt').focus();say('Endringen er lagret.');ok.disabled=false;return load()}
-      const r=await rpc('legg_til',{p_type:type,p_navn:navn,p_tekst:tekst,p_allergi:type==='kommer'?$('kommer-allergi').value:'',p_onske:onske,p_antall:antall});
-      mine[r.id]=r.nokkel;store.set('mine',mine);store.set('navn',navn);alt=[...alt,{id:r.id,type,navn,tekst,antall,onske}];
+      if(endres){await rpc('endre',{p_id:endres.id,p_nokkel:mine[endres.id]||vert,p_navn:navn,p_antall:antall,p_allergi:allergi});
+        alt=alt.map(x=>x.id===endres.id?{...x,navn,antall,allergi}:x);vis(type,false);draw();$('pameldt').focus();say('Endringen er lagret.');ok.disabled=false;return load()}
+      const r=await rpc('legg_til',{p_type:type,p_navn:navn,p_tekst:tekst,p_allergi:allergi,p_onske:onske,p_antall:antall});
+      mine[r.id]=r.nokkel;store.set('mine',mine);store.set('navn',navn);alt=[...alt,{id:r.id,type,navn,tekst,antall,allergi,onske}];
       form.reset();vis(type,false);draw();if(type==='kommer'){advart='';$('pameldt').focus()}
       say(type==='kommer'?'Du er påmeldt. Vi gleder oss!':type==='tar'?`«${tekst}» står på listen. Takk!`:`Ønsket om «${tekst}» er lagt inn.`)}
     catch(x){form.querySelector('.feil').textContent=x.message}
@@ -232,6 +227,8 @@ function draw(){
   const key=JSON.stringify([alt,Object.keys(mine),erVert]);if(key!==sist){sist=key;
     const g=alt.filter(x=>x.type==='kommer'),v=apne(),sum=g.reduce((s,x)=>s+x.antall,0);
     $('antall').textContent='Hvem kommer'+(sum?` (${sum})`:'');$('ingen').hidden=!!sum;
+    const allergier=[...new Map(g.filter(x=>x.allergi).map(x=>[x.allergi.toLowerCase(),x.allergi])).values()].join(', ');
+    $('allergier').hidden=!allergier;$('allergier').textContent=`Allergier blant gjestene: ${allergier}`;
     $('gjester').replaceChildren(...g.map(rad));
     $('liste').replaceChildren(...info.vertskapet.map(t=>rad({tekst:t,navn:'Vertskapet'})),...alt.filter(x=>x.type==='tar').map(rad));
     $('alle').hidden=!v.length;$('alle').firstChild.textContent=`Alle ønsker (${v.length})`;$('onskeliste').replaceChildren(...v.map(rad));pameldt()}
@@ -241,14 +238,11 @@ function draw(){
 function visInfo(i){
   if(JSON.stringify(i)===JSON.stringify(info))return;
   info=i;store.set('info',i);sist='';document.title=$('navn').textContent=i.navn;$('praktisk').textContent=i.praktisk;
-  $('linjer').replaceChildren(...i.linjer.map(t=>el('p','',t)));
-  $('allergier').hidden=!i.allergier;$('allergier').textContent=i.allergier?`Allergier blant gjestene: ${i.allergier}`:'';$('vert-allergier').value=i.allergier||''}
-$('vertform').onsubmit=async e=>{e.preventDefault();const f=$('vertform').querySelector('.feil'),t=$('vert-allergier').value.trim();f.textContent='';
-  try{await rpc('sett_allergier',{p_vert:vert,p_tekst:t});say('Allergiene er lagret.');load()}catch(x){f.textContent=x.message}};
+  $('linjer').replaceChildren(...i.linjer.map(t=>el('p','',t)))}
 {const i=store.get('info',null);if(i)visInfo(i)}
 
 async function load(){const s=++seq;try{const r=await rpc('hent_fest',{p_vert:vert});if(s!==seq)return;alt=r.innlegg;erVert=r.vert;
-    lastet=true;visInfo(r.info);$('vertform').hidden=!erVert;
+    lastet=true;visInfo(r.info);
     draw();if(feilet){feilet=false;say('')}}
   catch(e){if(s===seq){feilet=true;say((lastet?'Listen kan være utdatert. ':info?'Listen lar seg ikke hente. ':'Adressen og listen lar seg ikke hente. ')+e.message,true)}}}
 addEventListener('hashchange',()=>location.reload());

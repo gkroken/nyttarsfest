@@ -11,12 +11,10 @@ alter table festdata.fest enable row level security;
 alter table festdata.innlegg enable row level security;
 revoke all on schema festdata from public;
 
--- Allergier er helseopplysninger og vises bare med vertens nøkkel.
 create function public.hent_fest(p_vert text default null) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('info', f.info, 'vert', f.vert_nokkel is not distinct from p_vert, 'innlegg', coalesce((
-    select jsonb_agg(jsonb_build_object('id', i.id, 'type', i.type, 'navn', i.navn, 'tekst', i.tekst, 'antall', i.antall, 'onske', i.onske)
-      || case when f.vert_nokkel = p_vert then jsonb_build_object('allergi', i.allergi) else '{}'::jsonb end order by i.tid)
+    select jsonb_agg(jsonb_build_object('id', i.id, 'type', i.type, 'navn', i.navn, 'tekst', i.tekst, 'antall', i.antall, 'allergi', i.allergi, 'onske', i.onske) order by i.tid)
     from festdata.innlegg i), '[]'::jsonb))
   from festdata.fest f $$;
 
@@ -48,26 +46,17 @@ begin
   return '{"ok":true}';
 end $$;
 
--- Gjesten endrer sin egen påmelding. Tomt allergifelt betyr uendret.
+-- Gjesten endrer sin egen påmelding. Uten p_allergi beholdes allergien.
 create function public.endre(p_id uuid, p_nokkel text, p_navn text, p_antall int, p_allergi text default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 begin
   if coalesce(trim(p_navn), '') = '' then return '{"feil":"Fyll ut alle feltene."}'; end if;
   update festdata.innlegg set navn = left(trim(p_navn), 60), antall = least(greatest(coalesce(p_antall, 1), 1), 10),
-    allergi = coalesce(nullif(left(trim(p_allergi), 200), ''), allergi)
+    allergi = coalesce(left(trim(p_allergi), 200), allergi)
     where id = p_id and type = 'kommer' and (nokkel::text = p_nokkel or p_nokkel = (select vert_nokkel from festdata.fest));
   if not found then return '{"feil":"Påmeldingen er fjernet, eller den er ikke din."}'; end if;
   return '{"ok":true}';
 end $$;
 
--- Verten skriver en linje om allergier, uten navn, som alle ser.
-create function public.sett_allergier(p_vert text, p_tekst text) returns jsonb
-language plpgsql security definer set search_path = '' as $$
-begin
-  update festdata.fest set info = jsonb_set(info, '{allergier}', to_jsonb(left(trim(coalesce(p_tekst, '')), 200))) where vert_nokkel = p_vert;
-  if not found then return '{"feil":"Bare verten kan endre dette."}'; end if;
-  return '{"ok":true}';
-end $$;
-
-revoke execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.sett_allergier from public;
-grant execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.sett_allergier to anon;
+revoke execute on function public.hent_fest, public.legg_til, public.fjern, public.endre from public;
+grant execute on function public.hent_fest, public.legg_til, public.fjern, public.endre to anon;
