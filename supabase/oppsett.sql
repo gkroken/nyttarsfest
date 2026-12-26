@@ -7,6 +7,9 @@ create table festdata.innlegg (
   navn text not null, tekst text not null default '', antall int not null default 1, allergi text not null default '',
   onske uuid references festdata.innlegg on delete set null, -- ønsket som dette bidraget oppfyller
   nokkel uuid not null default gen_random_uuid(), tid timestamptz not null default clock_timestamp());
+-- Varsler fra vertskapet. Fjernede varsler skjules, men beholdes her.
+create table festdata.varsel (id uuid primary key default gen_random_uuid(), tekst text not null, fjernet boolean not null default false, tid timestamptz not null default clock_timestamp());
+alter table festdata.varsel enable row level security;
 alter table festdata.fest enable row level security;
 alter table festdata.innlegg enable row level security;
 revoke all on schema festdata from public;
@@ -15,7 +18,8 @@ create function public.hent_fest(p_vert text default null) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('info', f.info, 'vert', f.vert_nokkel is not distinct from p_vert, 'innlegg', coalesce((
     select jsonb_agg(jsonb_build_object('id', i.id, 'type', i.type, 'navn', i.navn, 'tekst', i.tekst, 'antall', i.antall, 'allergi', i.allergi, 'onske', i.onske) order by i.tid)
-    from festdata.innlegg i), '[]'::jsonb))
+    from festdata.innlegg i), '[]'::jsonb), 'varsler', coalesce((
+    select jsonb_agg(jsonb_build_object('id', v.id, 'tekst', v.tekst, 'tid', v.tid) order by v.tid desc) from festdata.varsel v where not v.fjernet), '[]'::jsonb))
   from festdata.fest f $$;
 
 create function public.legg_til(p_type text, p_navn text, p_tekst text, p_allergi text default '', p_onske uuid default null, p_antall int default 1) returns jsonb
@@ -58,5 +62,22 @@ begin
   return '{"ok":true}';
 end $$;
 
-revoke execute on function public.hent_fest, public.legg_til, public.fjern, public.endre from public;
-grant execute on function public.hent_fest, public.legg_til, public.fjern, public.endre to anon;
+create function public.legg_ut_varsel(p_vert text, p_tekst text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from festdata.fest where vert_nokkel = p_vert) then return '{"feil":"Bare vertskapet kan legge ut varsler."}'; end if;
+  if coalesce(trim(p_tekst), '') = '' then return '{"feil":"Skriv noe først."}'; end if;
+  insert into festdata.varsel (tekst) values (left(trim(p_tekst), 500));
+  return '{"ok":true}';
+end $$;
+
+create function public.fjern_varsel(p_vert text, p_id uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  update festdata.varsel set fjernet = true where id = p_id and exists (select 1 from festdata.fest where vert_nokkel = p_vert);
+  if not found then return '{"feil":"Varselet finnes ikke, eller du er ikke vert."}'; end if;
+  return '{"ok":true}';
+end $$;
+
+revoke execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.legg_ut_varsel, public.fjern_varsel from public;
+grant execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.legg_ut_varsel, public.fjern_varsel to anon;
