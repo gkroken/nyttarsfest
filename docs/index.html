@@ -11,12 +11,21 @@
 :root{color-scheme:dark;--bg:#10231f;--ink:#eef5f1;--soft:#b2c8bf;--line:#2f4a43;--mint:#d6ebe1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{max-width:980px;margin:auto;padding:36px max(20px,4vw) 48px;display:grid;gap:40px 72px}
+main{max-width:980px;margin:auto;padding:24px max(20px,4vw) 48px;display:grid;gap:40px 72px}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 h1{font-size:34px;line-height:1.1;font-weight:600;margin-bottom:10px;text-wrap:balance}
 h2{font-size:18px;font-weight:600}
 p{color:var(--soft)}
-@media(min-width:820px){main{grid-template:"om bord" auto "folk bord" 1fr/minmax(0,4fr) minmax(0,5fr);padding-top:72px}#om{grid-area:om}#folk{grid-area:folk}#bord{grid-area:bord}h1{font-size:44px}}
+@media(min-width:820px){main{grid-template:"om bord" auto "folk bord" 1fr/minmax(0,4fr) minmax(0,5fr);padding-top:48px}#om{grid-area:om}#folk{grid-area:folk}#bord{grid-area:bord}h1{font-size:44px}}
+#lys{display:block;width:100%;height:60px}
+#lys g{animation:blink 4s ease-in-out calc(var(--n)*-.8s) infinite}
+@keyframes blink{50%{opacity:.45}}
+.inv{color:var(--ink);font-size:18px;margin:20px 0 28px;max-width:46ch}
+ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+ol li{counter-increment:n;position:relative;min-height:28px;padding:1px 0 0 42px;border:0;color:var(--soft)}
+ol li strong{display:inline;font-size:16px;font-weight:600;color:var(--ink)}
+ol li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--bg);font-weight:600;font-size:15px;line-height:28px;text-align:center}
+footer{text-align:center;padding:8px 20px 48px}footer p{color:var(--ink);margin-top:8px}
 li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 li strong{display:block;font-size:17px;font-weight:500;line-height:1.3}
 li span{display:block;font-size:15px;color:var(--soft)}
@@ -36,7 +45,7 @@ li .lenke{font-size:15px;min-height:40px;margin-right:18px}
 .boble::before{width:13px;height:13px;left:9px;bottom:-5px}.boble::after{width:7px;height:7px;left:2px;bottom:-15px}
 @keyframes stig{from{transform:translateY(var(--h))}to{transform:translateY(-116px)}}
 #bobler:hover .boble,#bobler:focus-within .boble{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.boble{animation:none}}
+@media(prefers-reduced-motion:reduce){.boble,#lys g{animation:none}}
 #bobler .boble:focus-visible{outline-offset:-5px;outline-color:var(--bg)}
 form{display:grid;gap:14px;margin-top:16px;padding:18px;border:1px solid #6d8c82;border-radius:12px}
 label{display:grid;gap:5px;font-size:15px;font-weight:500}
@@ -52,8 +61,17 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 </head>
 <body>
 <p id="status" role="status"></p>
+<svg id="lys" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-100 6q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0" fill="none" stroke="#6d8c82" stroke-width="2"/><g style="--n:0"><path d="M-80 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="-80" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M-40 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="-40" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M0 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="0" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M40 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="40" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M80 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="80" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:0"><path d="M120 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="120" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:1"><path d="M160 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="160" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:2"><path d="M200 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="200" cy="44" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:3"><path d="M240 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="240" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:4"><path d="M280 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="280" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:0"><path d="M320 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="320" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:1"><path d="M360 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="360" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:2"><path d="M400 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="400" cy="44" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:3"><path d="M440 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="440" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:4"><path d="M480 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="480" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:0"><path d="M520 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="520" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M560 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="560" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M600 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="600" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M640 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="640" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M680 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="680" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:0"><path d="M720 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="720" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:1"><path d="M760 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="760" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:2"><path d="M800 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="800" cy="44" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:3"><path d="M840 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="840" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:4"><path d="M880 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="880" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:0"><path d="M920 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="920" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:1"><path d="M960 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="960" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:2"><path d="M1000 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1000" cy="44" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:3"><path d="M1040 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1040" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:4"><path d="M1080 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1080" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:0"><path d="M1120 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1120" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M1160 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1160" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M1200 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1200" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M1240 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1240" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M1280 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1280" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g></svg>
 <main>
-<header id="om"><h1 id="navn">Nyttårsfest</h1><div id="linjer"></div></header>
+<header id="om"><h1 id="navn">Nyttårsfest</h1><div id="linjer"></div>
+<p class="inv">Velkommen til nyttårsfest! Vi sier farvel til 2026 rundt et stort tapasbord som vi lager sammen. Vi stiller med ribbe i små biter, julesnacks og et partytelt til ekstra plass. Det blir trangt og trivelig.</p>
+<h2>Slik gjør du</h2>
+<ol>
+<li><strong>Meld deg på</strong> og skriv hvor mange dere er.</li>
+<li><strong>Skriv hva du tar med.</strong> Se på lista hva som mangler. Drikke tar du med selv.</li>
+<li><strong>Savner du noe?</strong> Legg inn et ønske. Det stiger som en boble langs lista til noen trykker på den og tar det.</li>
+</ol>
+</header>
 <section id="folk">
 <h2 id="antall">Hvem kommer</h2>
 <ul id="gjester"></ul>
@@ -89,6 +107,7 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 <details id="alle" hidden><summary></summary><ul id="onskeliste"></ul></details>
 </section>
 </main>
+<footer><svg viewBox="0 0 260 90" width="260" height="90" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M59.8 52.0L70.2 52.0" stroke="#ffc2b3"/><path d="M58.5 56.9L74.2 66.0" stroke="#ffc2b3"/><path d="M54.9 60.5L60.1 69.5" stroke="#ffc2b3"/><path d="M50.0 61.8L50.0 80.0" stroke="#ffc2b3"/><path d="M45.1 60.5L39.9 69.5" stroke="#ffc2b3"/><path d="M41.5 56.9L25.8 66.0" stroke="#ffc2b3"/><path d="M40.2 52.0L29.8 52.0" stroke="#ffc2b3"/><path d="M41.5 47.1L25.8 38.0" stroke="#ffc2b3"/><path d="M45.1 43.5L39.9 34.5" stroke="#ffc2b3"/><path d="M50.0 42.2L50.0 24.0" stroke="#ffc2b3"/><path d="M54.9 43.5L60.1 34.5" stroke="#ffc2b3"/><path d="M58.5 47.1L74.2 38.0" stroke="#ffc2b3"/><path d="M143.3 42.0L157.4 42.0" stroke="#d6ebe1"/><path d="M141.5 48.6L162.9 61.0" stroke="#d6ebe1"/><path d="M136.7 53.5L143.7 65.7" stroke="#d6ebe1"/><path d="M130.0 55.3L130.0 80.0" stroke="#d6ebe1"/><path d="M123.4 53.5L116.3 65.7" stroke="#d6ebe1"/><path d="M118.5 48.6L97.1 61.0" stroke="#d6ebe1"/><path d="M116.7 42.0L102.6 42.0" stroke="#d6ebe1"/><path d="M118.5 35.4L97.1 23.0" stroke="#d6ebe1"/><path d="M123.3 30.5L116.3 18.3" stroke="#d6ebe1"/><path d="M130.0 28.7L130.0 4.0" stroke="#d6ebe1"/><path d="M136.7 30.5L143.7 18.3" stroke="#d6ebe1"/><path d="M141.5 35.3L162.9 23.0" stroke="#d6ebe1"/><path d="M221.1 54.0L230.7 54.0" stroke="#ffe3a6"/><path d="M219.9 58.5L234.5 67.0" stroke="#ffe3a6"/><path d="M216.6 61.9L221.4 70.2" stroke="#ffe3a6"/><path d="M212.0 63.1L212.0 80.0" stroke="#ffe3a6"/><path d="M207.4 61.9L202.6 70.2" stroke="#ffe3a6"/><path d="M204.1 58.5L189.5 67.0" stroke="#ffe3a6"/><path d="M202.9 54.0L193.3 54.0" stroke="#ffe3a6"/><path d="M204.1 49.5L189.5 41.0" stroke="#ffe3a6"/><path d="M207.4 46.1L202.6 37.8" stroke="#ffe3a6"/><path d="M212.0 44.9L212.0 28.0" stroke="#ffe3a6"/><path d="M216.6 46.1L221.4 37.8" stroke="#ffe3a6"/><path d="M219.9 49.4L234.5 41.0" stroke="#ffe3a6"/></svg><p>Vi gleder oss til å feire med dere. Godt nytt år!</p></footer>
 <script src="oppsett.js"></script>
 <script>
 {
