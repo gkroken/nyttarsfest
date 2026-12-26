@@ -1,4 +1,4 @@
--- Tabellene ligger i et eget skjema som ikke er åpent utenfra. Nettsiden når bare de tre funksjonene nederst.
+-- Tabellene ligger i et eget skjema som ikke er åpent utenfra. Nettsiden når bare funksjonene nederst.
 create schema if not exists festdata;
 create table festdata.fest (id int primary key default 1 check (id = 1), info jsonb not null, vert_nokkel text not null default gen_random_uuid()::text);
 create table festdata.innlegg (
@@ -48,5 +48,26 @@ begin
   return '{"ok":true}';
 end $$;
 
-revoke execute on function public.hent_fest, public.legg_til, public.fjern from public;
-grant execute on function public.hent_fest, public.legg_til, public.fjern to anon;
+-- Gjesten endrer sin egen påmelding. Tomt allergifelt betyr uendret.
+create function public.endre(p_id uuid, p_nokkel text, p_navn text, p_antall int, p_allergi text default null) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if coalesce(trim(p_navn), '') = '' then return '{"feil":"Fyll ut alle feltene."}'; end if;
+  update festdata.innlegg set navn = left(trim(p_navn), 60), antall = least(greatest(coalesce(p_antall, 1), 1), 10),
+    allergi = coalesce(nullif(left(trim(p_allergi), 200), ''), allergi)
+    where id = p_id and type = 'kommer' and (nokkel::text = p_nokkel or p_nokkel = (select vert_nokkel from festdata.fest));
+  if not found then return '{"feil":"Påmeldingen er fjernet, eller den er ikke din."}'; end if;
+  return '{"ok":true}';
+end $$;
+
+-- Verten skriver en linje om allergier, uten navn, som alle ser.
+create function public.sett_allergier(p_vert text, p_tekst text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  update festdata.fest set info = jsonb_set(info, '{allergier}', to_jsonb(left(trim(coalesce(p_tekst, '')), 200))) where vert_nokkel = p_vert;
+  if not found then return '{"feil":"Bare verten kan endre dette."}'; end if;
+  return '{"ok":true}';
+end $$;
+
+revoke execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.sett_allergier from public;
+grant execute on function public.hent_fest, public.legg_til, public.fjern, public.endre, public.sett_allergier to anon;

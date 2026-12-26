@@ -2,7 +2,17 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<title>Nyttårsfest</title>
+<title>Nyttårsfest hos Ylva og Gard</title>
+<meta name="description" content="31. desember. Meld deg på og se hva som blir servert.">
+<meta property="og:title" content="Nyttårsfest hos Ylva og Gard">
+<meta property="og:description" content="31. desember. Meld deg på og se hva som blir servert.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://gkroken.github.io/nyttarsfest/">
+<meta property="og:image" content="https://gkroken.github.io/nyttarsfest/forhandsvisning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#10231f">
@@ -29,13 +39,15 @@ footer{text-align:center;padding:8px 20px 48px}footer p{color:var(--ink);margin-
 li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 li strong{display:block;font-size:17px;font-weight:500;line-height:1.3}
 li span{display:block;font-size:15px;color:var(--soft)}
-#gjester li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:9px 0}#gjester strong{flex:1 1 60%}
+#gjester li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:9px 0}#gjester strong{flex:1 1 60%}#gjester .valg{flex:1 0 100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .stor{width:100%;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:600;padding:8px 16px}
 .lenke{min-height:44px;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+#pamelding{margin-top:20px}#pameldt{padding:14px 18px;border:1px solid #6d8c82;border-radius:12px}#pameldt:focus{outline:0}#pameldt strong{font-size:17px;font-weight:600}#pameldt .lenke{margin-right:18px}
+#allergier{margin:4px 0 8px}
 .midt{display:block;margin:6px auto 0}
 li .lenke{font-size:15px;min-height:40px;margin-right:18px}
-#scene{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;min-height:400px;margin-bottom:22px}
+#scene{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;min-height:170px;margin-bottom:22px}
 #scene.uten{grid-template-columns:minmax(0,1fr);min-height:0}
 #bobler{position:relative;overflow:hidden}
 #scene.uten #bobler{display:none}
@@ -63,7 +75,18 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 <p id="status" role="status"></p>
 <svg id="lys" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-100 6q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0q100 52 200 0" fill="none" stroke="#6d8c82" stroke-width="2"/><g style="--n:0"><path d="M-80 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="-80" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M-40 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="-40" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M0 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="0" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M40 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="40" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M80 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="80" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:0"><path d="M120 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="120" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:1"><path d="M160 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="160" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:2"><path d="M200 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="200" cy="44" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:3"><path d="M240 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="240" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:4"><path d="M280 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="280" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:0"><path d="M320 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="320" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:1"><path d="M360 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="360" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:2"><path d="M400 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="400" cy="44" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:3"><path d="M440 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="440" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:4"><path d="M480 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="480" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:0"><path d="M520 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="520" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M560 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="560" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M600 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="600" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M640 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="640" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M680 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="680" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:0"><path d="M720 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="720" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:1"><path d="M760 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="760" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:2"><path d="M800 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="800" cy="44" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:3"><path d="M840 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="840" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:4"><path d="M880 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="880" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:0"><path d="M920 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="920" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:1"><path d="M960 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="960" cy="40" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:2"><path d="M1000 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1000" cy="44" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:3"><path d="M1040 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1040" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:4"><path d="M1080 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1080" cy="27" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:0"><path d="M1120 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1120" cy="27" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:1"><path d="M1160 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1160" cy="40" rx="5" ry="7" fill="#ffc2b3"/></g><g style="--n:2"><path d="M1200 32v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1200" cy="44" rx="5" ry="7" fill="#ffe3a6"/></g><g style="--n:3"><path d="M1240 28v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1240" cy="40" rx="5" ry="7" fill="#d6ebe1"/></g><g style="--n:4"><path d="M1280 15v6" stroke="#6d8c82" stroke-width="3"/><ellipse cx="1280" cy="27" rx="5" ry="7" fill="#ffc2b3"/></g></svg>
 <main>
-<header id="om"><h1 id="navn">Nyttårsfest</h1><div id="linjer"></div>
+<header id="om"><h1 id="navn">Nyttårsfest hos Ylva og Gard</h1><div id="linjer"><p>31. desember, kom gjerne mellom 17 og 18</p></div>
+<div id="pamelding">
+<button type="button" class="stor" data-apne="kommer">Meld deg på</button>
+<div id="pameldt" tabindex="-1" hidden><strong>Du er påmeldt</strong><p id="hvem"></p><button type="button" class="lenke" id="endre">Endre</button><button type="button" class="lenke" id="flere">Meld på flere</button></div>
+<form id="kommer" hidden>
+<label>Navn<input id="kommer-navn" maxlength="60" required autocomplete="name" placeholder="For eksempel Kari og Ola"></label>
+<label>Hvor mange kommer?<input id="kommer-antall" type="number" inputmode="numeric" min="1" max="10" value="1" required></label>
+<label>Allergier (bare vertskapet ser hvem det gjelder)<input id="kommer-allergi" maxlength="200" placeholder="Kan stå tomt"></label>
+<p class="feil" role="alert"></p>
+<button class="stor">Meld på</button><button type="button" class="lenke" data-lukk>Avbryt</button>
+</form>
+</div>
 <p class="inv">Velkommen til nyttårsfest hos oss! Vi byr på enkel servering med ribbe og julesnacks, og drikke tar du med selv. Det blir nok litt trangt, men vi har leid et partytelt for å få bedre plass. Vi gleder oss til å feire inn det nye året sammen med dere.</p>
 <h2>Slik gjør du</h2>
 <ol>
@@ -76,17 +99,15 @@ details{margin-top:12px;border-top:1px solid var(--line)}summary{cursor:pointer;
 <h2 id="antall">Hvem kommer</h2>
 <ul id="gjester"></ul>
 <p id="ingen" hidden>Ingen har meldt seg på ennå.</p>
-<button type="button" class="stor" data-apne="kommer" style="margin-top:18px">Meld deg på</button>
-<form id="kommer" hidden>
-<label>Navn<input id="kommer-navn" maxlength="60" required autocomplete="name" placeholder="For eksempel Kari og Ola"></label>
-<label>Hvor mange kommer?<input id="kommer-antall" type="number" inputmode="numeric" min="1" max="10" value="1" required></label>
-<label>Allergier (bare verten ser dette)<input id="kommer-allergi" maxlength="200" placeholder="Kan stå tomt"></label>
-<p class="feil" role="alert"></p>
-<button class="stor">Meld på</button><button type="button" class="lenke" data-lukk>Avbryt</button>
-</form>
 </section>
 <section id="bord">
 <h2>Dette blir servert</h2>
+<p id="allergier" hidden></p>
+<form id="vertform" hidden>
+<label>Allergier gjestene bør vite om (vises for alle, så ikke skriv navn)<input id="vert-allergier" maxlength="200" placeholder="For eksempel nøtter og skalldyr"></label>
+<p class="feil" role="alert"></p>
+<button class="stor">Lagre</button>
+</form>
 <div id="scene"><ul id="liste"></ul><div id="bobler"></div></div>
 <button type="button" class="stor" data-apne="tar">Jeg vil ta med noe</button>
 <form id="tar" hidden>
@@ -117,7 +138,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 let timer;const say=(t,bli)=>{$('status').textContent=t;clearTimeout(timer);if(t&&!bli)timer=setTimeout(()=>$('status').textContent='',6000)};
 // Vertens lenke slutter på #vert-<nøkkel>. Den viser allergier og kan fjerne alt.
 const vert=(location.hash.match(/^#vert-(.+)$/)||[])[1]||null;
-let mine=store.get('mine',{}),alt=[],info=null,erVert=false,seq=0,feilet=false,svarer=null;
+let mine=store.get('mine',{}),alt=[],info=null,lastet=false,redigerer=null,erVert=false,seq=0,feilet=false,svarer=null;
 
 /*RPC*/
 async function rpc(name,args){
@@ -130,11 +151,24 @@ async function rpc(name,args){
 
 const knapp=id=>document.querySelector(`[data-apne=${id}]`);
 function vis(id,on){
-  $(id).hidden=!on;knapp(id).hidden=on;$(id).querySelector('.feil').textContent='';
+  $(id).hidden=!on;if(id==='kommer'){if(!on)rediger(null);pameldt()}else knapp(id).hidden=on;$(id).querySelector('.feil').textContent='';
   if(id==='tar'&&!on)svar(null);
   if(on){const n=$(id+'-navn');n.value||=store.get('navn','');const f=[...$(id).querySelectorAll('input')].find(i=>!i.value)||n;f.focus({preventScroll:true});$(id).scrollIntoView({block:'center'})}}
 for(const b of document.querySelectorAll('[data-apne]'))b.onclick=()=>vis(b.dataset.apne,true);
-for(const b of document.querySelectorAll('[data-lukk]'))b.onclick=()=>{const id=b.closest('form').id;vis(id,false);knapp(id).focus()};
+for(const b of document.querySelectorAll('[data-lukk]'))b.onclick=()=>{const id=b.closest('form').id;vis(id,false);(knapp(id).hidden?$('pameldt'):knapp(id)).focus()};
+
+// Er gjesten påmeldt fra denne enheten, byttes knappen øverst ut med status.
+const egne=()=>alt.filter(x=>x.type==='kommer'&&mine[x.id]);
+function pameldt(){
+  const e=egne(),apen=!$('kommer').hidden;
+  knapp('kommer').hidden=apen||e.length>0;$('pameldt').hidden=apen||!e.length;$('endre').hidden=e.length!==1;
+  $('hvem').textContent=e.map(x=>x.antall>1?`${x.navn} (${x.antall} personer)`:x.navn).join(', ')}
+function rediger(x){
+  redigerer=x;$('kommer').querySelector('.stor').textContent=x?'Lagre endringen':'Meld på';
+  $('kommer-allergi').placeholder=x?'Fyll ut bare hvis noe er endret':'Kan stå tomt';$('kommer').reset();
+  if(x){$('kommer-navn').value=x.navn;$('kommer-antall').value=x.antall;vis('kommer',true)}}
+$('endre').onclick=()=>rediger(egne()[0]);
+$('flere').onclick=()=>{vis('kommer',true);$('kommer-navn').value='';$('kommer-navn').focus()};
 
 // Når en gjest tar et ønske, kobles bidraget til ønsket.
 function svar(o){
@@ -143,12 +177,17 @@ function svar(o){
   if(o){$('tar-tekst').value=o.tekst;vis('tar',true)}}
 
 for(const type of['kommer','tar','onske']){
-  const form=$(type),ok=form.querySelector('.stor');
+  const form=$(type),ok=form.querySelector('.stor');let advart='';
   form.onsubmit=async e=>{e.preventDefault();ok.disabled=true;form.querySelector('.feil').textContent='';
-    const navn=$(type+'-navn').value.trim(),tekst=$(type+'-tekst')?.value.trim()||'',antall=type==='kommer'?+$('kommer-antall').value:1,onske=type==='tar'&&svarer?svarer.id:null;
-    try{const r=await rpc('legg_til',{p_type:type,p_navn:navn,p_tekst:tekst,p_allergi:type==='kommer'?$('kommer-allergi').value:'',p_onske:onske,p_antall:antall});
+    const navn=$(type+'-navn').value.trim(),tekst=$(type+'-tekst')?.value.trim()||'',antall=type==='kommer'?+$('kommer-antall').value:1,onske=type==='tar'&&svarer?svarer.id:null,endres=type==='kommer'&&redigerer;
+    if(type==='kommer'&&!endres&&navn.toLowerCase()!==advart&&alt.some(x=>x.type==='kommer'&&x.navn.toLowerCase()===navn.toLowerCase())){
+      advart=navn.toLowerCase();form.querySelector('.feil').textContent=`${navn} står allerede på listen. Er det en annen, kan du trykke «Meld på» en gang til.`;ok.disabled=false;return}
+    try{
+      if(endres){await rpc('endre',{p_id:endres.id,p_nokkel:mine[endres.id]||vert,p_navn:navn,p_antall:antall,p_allergi:$('kommer-allergi').value});
+        alt=alt.map(x=>x.id===endres.id?{...x,navn,antall}:x);vis(type,false);draw();$('pameldt').focus();say('Endringen er lagret.');ok.disabled=false;return load()}
+      const r=await rpc('legg_til',{p_type:type,p_navn:navn,p_tekst:tekst,p_allergi:type==='kommer'?$('kommer-allergi').value:'',p_onske:onske,p_antall:antall});
       mine[r.id]=r.nokkel;store.set('mine',mine);store.set('navn',navn);alt=[...alt,{id:r.id,type,navn,tekst,antall,onske}];
-      form.reset();vis(type,false);draw();
+      form.reset();vis(type,false);draw();if(type==='kommer'){advart='';$('pameldt').focus()}
       say(type==='kommer'?'Du er påmeldt. Vi gleder oss!':type==='tar'?`«${tekst}» står på listen. Takk!`:`Ønsket om «${tekst}» er lagt inn.`)}
     catch(x){form.querySelector('.feil').textContent=x.message}
     ok.disabled=false;load()}}
@@ -159,9 +198,18 @@ function rad(x){
   if(x.type==='kommer'){if(x.antall>1)li.append(el('span','',`${x.antall} personer`))}else li.append(el('span','',x.navn+(o&&o.navn!==x.navn?`, ønsket av ${o.navn}`:'')));
   if(x.allergi)li.append(el('span','','Allergi: '+x.allergi));
   if(x.type==='onske'){const k=el('button','lenke','Jeg tar det');k.type='button';k.setAttribute('aria-label',`Jeg tar med ${x.tekst}`);k.onclick=()=>svar(x);li.append(k)}
-  if(x.id&&(mine[x.id]||erVert)){const k=el('button','lenke','Fjern');k.type='button';k.setAttribute('aria-label',`Fjern ${hva}`);k.onclick=async()=>{k.disabled=true;
-    try{await rpc('fjern',{p_id:x.id,p_nokkel:mine[x.id]||vert});delete mine[x.id];store.set('mine',mine);if(svarer?.id===x.id)vis('tar',false);
-      alt=alt.filter(y=>y.id!==x.id);draw();say(`«${hva}» er fjernet.`)}catch(e){say(e.message);k.disabled=false}load()};li.append(k)}
+  if(x.id&&(mine[x.id]||erVert)){
+    const valgene=li.appendChild(el('div','valg'));
+    const valg=(t,etikett,gjor)=>{const k=el('button','lenke',t);k.type='button';k.setAttribute('aria-label',etikett);k.onclick=()=>gjor(k);valgene.append(k);return k};
+    const endre=x.type==='kommer'&&valg('Endre',`Endre ${hva}`,()=>rediger(x));
+    const fjern=valg('Fjern',`Fjern ${hva}`,()=>{
+      fjern.hidden=true;if(endre)endre.hidden=true;
+      const nei=valg('Behold',`Behold ${hva}`,()=>{nei.remove();ja.remove();fjern.hidden=false;if(endre)endre.hidden=false;fjern.focus()});
+      const ja=valg('Ja, fjern',`Ja, fjern ${hva}`,async()=>{ja.disabled=true;
+        try{await rpc('fjern',{p_id:x.id,p_nokkel:mine[x.id]||vert});delete mine[x.id];store.set('mine',mine);if(svarer?.id===x.id)vis('tar',false);if(redigerer?.id===x.id)vis('kommer',false);
+          alt=alt.filter(y=>y.id!==x.id);draw();say(`«${hva}» er fjernet.`)}catch(e){say(e.message);ja.disabled=false}load()});
+      // Kort sperre, så et dobbelttrykk på «Fjern» ikke sletter.
+      ja.disabled=true;setTimeout(()=>ja.disabled=false,600);nei.focus()})}
   return li}
 
 // Åpne ønsker stiger som bobler langs listen. Er det flere enn det er plass til, byttes de ut etter hvert.
@@ -169,7 +217,7 @@ let sist='',bobleKey='';
 const apne=()=>alt.filter(x=>x.type==='onske'&&!alt.some(y=>y.onske===x.id));
 function bobler(){
   const v=apne();$('scene').classList.toggle('uten',!v.length);
-  const h=$('bobler').clientHeight,n=Math.min(v.length,Math.max(1,Math.floor((h+116)/124))),key=h+JSON.stringify(v);
+  const h=$('bobler').clientHeight,rolig=matchMedia('(prefers-reduced-motion:reduce)').matches,n=Math.min(v.length,Math.max(1,Math.floor(rolig?(h+16)/122:(h+116)/124))),key=h+JSON.stringify(v);
   if(!h||key===bobleKey)return;bobleKey=key;
   const T=(h+116)/22;let neste=n;
   $('bobler').replaceChildren(...v.slice(0,n).map((x,i)=>{
@@ -186,13 +234,24 @@ function draw(){
     $('antall').textContent='Hvem kommer'+(sum?` (${sum})`:'');$('ingen').hidden=!!sum;
     $('gjester').replaceChildren(...g.map(rad));
     $('liste').replaceChildren(...info.vertskapet.map(t=>rad({tekst:t,navn:'Vertskapet'})),...alt.filter(x=>x.type==='tar').map(rad));
-    $('alle').hidden=!v.length;$('alle').firstChild.textContent=`Alle ønsker (${v.length})`;$('onskeliste').replaceChildren(...v.map(rad))}
+    $('alle').hidden=!v.length;$('alle').firstChild.textContent=`Alle ønsker (${v.length})`;$('onskeliste').replaceChildren(...v.map(rad));pameldt()}
   bobler()}
 
+// Info huskes på enheten, så dato og adresse vises også uten kontakt med databasen.
+function visInfo(i){
+  if(JSON.stringify(i)===JSON.stringify(info))return;
+  info=i;store.set('info',i);sist='';document.title=$('navn').textContent=i.navn;$('praktisk').textContent=i.praktisk;
+  $('linjer').replaceChildren(...i.linjer.map(t=>el('p','',t)));
+  $('allergier').hidden=!i.allergier;$('allergier').textContent=i.allergier?`Allergier blant gjestene: ${i.allergier}`:'';$('vert-allergier').value=i.allergier||''}
+$('vertform').onsubmit=async e=>{e.preventDefault();const f=$('vertform').querySelector('.feil'),t=$('vert-allergier').value.trim();f.textContent='';
+  try{await rpc('sett_allergier',{p_vert:vert,p_tekst:t});say('Allergiene er lagret.');load()}catch(x){f.textContent=x.message}};
+{const i=store.get('info',null);if(i)visInfo(i)}
+
 async function load(){const s=++seq;try{const r=await rpc('hent_fest',{p_vert:vert});if(s!==seq)return;alt=r.innlegg;erVert=r.vert;
-    if(!info){info=r.info;document.title=$('navn').textContent=info.navn;$('praktisk').textContent=info.praktisk;$('linjer').append(...info.linjer.map(t=>el('p','',t)))}
+    lastet=true;visInfo(r.info);$('vertform').hidden=!erVert;
     draw();if(feilet){feilet=false;say('')}}
-  catch(e){if(s===seq){feilet=true;say((info?'Listen kan være utdatert. ':'Listen lar seg ikke hente. ')+e.message,true)}}}
+  catch(e){if(s===seq){feilet=true;say((lastet?'Listen kan være utdatert. ':info?'Listen lar seg ikke hente. ':'Adressen og listen lar seg ikke hente. ')+e.message,true)}}}
+addEventListener('hashchange',()=>location.reload());
 load();
 setInterval(()=>document.hidden||load(),15000);
 document.addEventListener('visibilitychange',()=>document.hidden||load());
