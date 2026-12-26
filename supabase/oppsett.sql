@@ -28,7 +28,7 @@ begin
   perform 1 from festdata.fest for update;
   if p_type is null or p_type not in ('kommer', 'tar', 'onske') or coalesce(trim(p_navn), '') = '' or (p_type <> 'kommer' and coalesce(trim(p_tekst), '') = '') then
     return '{"feil":"Fyll ut alle feltene."}'; end if;
-  if (select count(*) from festdata.innlegg) >= 300 then return '{"feil":"Lista er full. Si fra til verten."}'; end if;
+  if (select count(*) from festdata.innlegg) >= 300 then return '{"feil":"Listen er full. Si fra til verten."}'; end if;
   if p_onske is not null then
     if p_type <> 'tar' or not exists (select 1 from festdata.innlegg where id = p_onske and type = 'onske') then
       return '{"feil":"Ønsket er fjernet. Last siden på nytt."}'; end if;
